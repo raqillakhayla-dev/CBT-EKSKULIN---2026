@@ -65,13 +65,13 @@ class GuruAttendanceController extends Controller
             : 'disetujui';
 
         
-$validatedBy = $request->status === 'hadir'
-    ? $userId
-    : null;
+        $validatedBy = $request->status === 'hadir'
+        ? $userId
+        : null;
 
-$validatedAt = $request->status === 'hadir'
-    ? now()
-    : null;
+        $validatedAt = $request->status === 'hadir'
+        ? now()
+        : null;
 
 
         if (

@@ -21,9 +21,7 @@ use App\Models\Extracurricular;
 use App\Models\Attendance;
 
 
-// ==========================================
 // LOGIN DAN LOGOUT
-// ==========================================
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -39,17 +37,12 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
 
 
-// ==========================================
 // DASHBOARD ADMIN
-// ==========================================
 
 Route::get('/admin/dashboard', function () {
 
-    // Total siswa
     $totalSiswa = Student::count();
 
-    // Total guru (guru ekskul dan wali kelas)
-    // Satu akun dihitung satu kali meskipun memiliki dua role
     $totalGuru = UserRole::whereIn('role', [
         'guru_eksku',
         'wali_kelas'
@@ -57,10 +50,8 @@ Route::get('/admin/dashboard', function () {
         ->distinct()
         ->count('user_id');
 
-    // Total ekstrakurikuler
     $totalEkskul = Extracurricular::count();
 
-    // Total kehadiran
     $totalKehadiran = Attendance::count();
 
     return view('admin.dashboard', compact(
@@ -73,9 +64,7 @@ Route::get('/admin/dashboard', function () {
 })->middleware('auth')->name('admin.dashboard');
 
 
-// ==========================================
 // DASHBOARD GURU EKSKUL
-// ==========================================
 
 Route::get('/guru/dashboard', [GuruController::class, 'dashboard'])
     ->middleware('auth')
@@ -95,18 +84,14 @@ Route::post('/guru/attendance/{id}/validate', [
 
 
 
-// ==========================================
 // DASHBOARD WALI KELAS
-// ==========================================
 
 Route::get('/wali-kelas/dashboard', [WaliKelasController::class, 'dashboard'])
     ->middleware('auth')
     ->name('wali-kelas.dashboard');
 
 
-// ==========================================
 // VALIDASI WALI KELAS
-// ==========================================
 
 Route::get('/wali-kelas/validations', [ValidationController::class, 'waliIndex'])
     ->middleware('auth')
@@ -125,13 +110,23 @@ Route::post('/wali-kelas/validations/{id}/reject', [ValidationController::class,
     ->name('wali-kelas.validations.reject');
 
 
-// ==========================================
 // DATA SISWA
-// ==========================================
 
 Route::get('/admin/students', [StudentController::class, 'index'])
     ->middleware('auth')
     ->name('admin.students.index');
+
+Route::get('/admin/students/data', [StudentController::class, 'data'])
+    ->middleware('auth')
+    ->name('admin.students.data');
+
+Route::get('/admin/students/template', [StudentController::class, 'downloadTemplate'])
+    ->middleware('auth')
+    ->name('admin.students.template');
+
+Route::post('/admin/students/import', [StudentController::class, 'import'])
+    ->middleware('auth')
+    ->name('admin.students.import');
 
 Route::get('/admin/students/create', [StudentController::class, 'create'])
     ->middleware('auth')
@@ -154,9 +149,7 @@ Route::delete('/admin/students/{student}', [StudentController::class, 'destroy']
     ->name('admin.students.destroy');
 
 
-// ==========================================
 // DATA KELAS
-// ==========================================
 
 Route::get('/admin/classes', [ClassController::class, 'index'])
     ->middleware('auth')
@@ -183,9 +176,7 @@ Route::delete('/admin/classes/{class}', [ClassController::class, 'destroy'])
     ->name('admin.classes.destroy');
 
 
-// ==========================================
 // DATA EKSTRAKURIKULER
-// ==========================================
 
 Route::get('/admin/extracurriculars', [ExtracurricularController::class, 'index'])
     ->middleware('auth')
@@ -212,9 +203,7 @@ Route::delete('/admin/extracurriculars/{extracurricular}', [ExtracurricularContr
     ->name('admin.extracurriculars.destroy');
 
 
-// ==========================================
 // DATA PENGGUNA
-// ==========================================
 
 Route::get('/admin/users', [UserController::class, 'index'])
     ->middleware('auth')
@@ -241,9 +230,7 @@ Route::delete('/admin/users/{id}', [UserController::class, 'destroy'])
     ->name('admin.users.destroy');
 
 
-// ==========================================
 // DATA KEHADIRAN ADMIN
-// ==========================================
 
 Route::get('/admin/attendances', [AttendanceController::class, 'index'])
     ->middleware('auth')
@@ -270,9 +257,7 @@ Route::delete('/admin/attendances/{id}', [AttendanceController::class, 'destroy'
     ->name('admin.attendances.destroy');
 
 
-// ==========================================
 // VALIDASI ADMIN
-// ==========================================
 
 Route::get('/admin/validations', [ValidationController::class, 'index'])
     ->middleware('auth')

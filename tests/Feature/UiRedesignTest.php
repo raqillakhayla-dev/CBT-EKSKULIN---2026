@@ -121,15 +121,14 @@ class UiRedesignTest extends TestCase
         ])->render();
         $this->assertStringContainsString('Total Siswa', $dashboardHtml);
 
-        // Kelola Siswa + pagination + tombol Ubah/Hapus
+        // Kelola Siswa (Yajra DataTables AJAX + Import Excel)
         $studentsHtml = view('admin.students.index', [
-            'students' => $paginate(collect([$student])),
             'angkatans' => collect([(object) ['angkatan' => '2025']]),
         ])->render();
-        $this->assertStringContainsString('Siti Rahma', $studentsHtml);
-        $this->assertStringContainsString('ekskulin-pagination-nav', $studentsHtml);
-        $this->assertStringNotContainsString('class="w-5 h-5"', $studentsHtml);
-        $this->assertSame(1, substr_count($studentsHtml, 'ekskulin-pagination-list'));
+        $this->assertStringContainsString('studentsTable', $studentsHtml);
+        $this->assertStringContainsString(route('admin.students.data'), $studentsHtml);
+        $this->assertStringContainsString('Import Excel', $studentsHtml);
+        $this->assertStringContainsString('Tambah Data', $studentsHtml);
 
         // Create & Edit Siswa
         $this->assertStringContainsString('Form Data Siswa', view('admin.students.create', [

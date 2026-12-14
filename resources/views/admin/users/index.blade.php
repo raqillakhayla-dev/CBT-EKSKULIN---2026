@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('page-title', 'Kelola Pengguna')
@@ -38,14 +39,22 @@
                            aria-label="Cari pengguna">
                 </div>
 
-                <select id="filterUserRole" class="form-select" style="width: auto; min-width: 170px; min-height: 38px;" aria-label="Filter Role">
+                <select id="filterUserRole"
+                        class="form-select searchable-select"
+                        data-search-placeholder="Cari role..."
+                        style="width: auto; min-width: 170px; min-height: 38px;"
+                        aria-label="Filter Role">
+
                     <option value="">Semua Role</option>
                     <option value="admin">Admin</option>
                     <option value="guru_eksku">Guru Ekskul</option>
                     <option value="wali_kelas">Wali Kelas</option>
                 </select>
 
-                <button type="button" id="resetUserFilterBtn" class="ek-btn ek-btn-secondary ek-btn-sm d-none" style="min-height: 38px;">
+                <button type="button"
+                        id="resetUserFilterBtn"
+                        class="ek-btn ek-btn-secondary ek-btn-sm d-none"
+                        style="min-height: 38px;">
                     <i class="fa-solid fa-rotate-left"></i>
                     <span>Reset</span>
                 </button>
@@ -70,15 +79,25 @@
                         @php
                             $roleKeys = $user->userRoles->pluck('role')->implode(',');
                         @endphp
+
                         <tr class="user-data-row"
                             data-search="{{ strtolower($user->name . ' ' . $user->username . ' ' . $user->email) }}"
                             data-roles="{{ strtolower($roleKeys) }}">
-                            <td class="text-muted fw-semibold">{{ $users->firstItem() + $loop->index }}</td>
-                            <td class="fw-semibold" style="color: var(--ek-navy);">{{ $user->name }}</td>
+
+                            <td class="text-muted fw-semibold">
+                                {{ $users->firstItem() + $loop->index }}
+                            </td>
+
+                            <td class="fw-semibold" style="color: var(--ek-navy);">
+                                {{ $user->name }}
+                            </td>
+
                             <td>
                                 <span class="ek-username">{{ $user->username }}</span>
                             </td>
+
                             <td>{{ $user->email }}</td>
+
                             <td>
                                 <div class="d-flex flex-wrap gap-1">
                                     @forelse ($user->userRoles as $userRole)
@@ -98,6 +117,7 @@
                                     @endforelse
                                 </div>
                             </td>
+
                             <td class="text-center">
                                 <div class="ek-table-actions">
                                     <a href="{{ route('admin.users.edit', $user->id) }}"
@@ -112,6 +132,7 @@
                                           data-confirm="Yakin ingin menghapus akun pengguna {{ $user->name }}?"
                                           data-confirm-title="Hapus Pengguna"
                                           data-confirm-button="Ya, Hapus">
+
                                         @csrf
                                         @method('DELETE')
 
@@ -123,12 +144,15 @@
                                 </div>
                             </td>
                         </tr>
+
                     @empty
                         <tr>
                             <td colspan="6" class="ek-empty-state">
                                 <i class="fa-regular fa-folder-open"></i>
                                 <div class="fw-semibold mb-1">Belum ada data pengguna</div>
-                                <div class="small">Tambahkan akun baru menggunakan tombol Tambah Pengguna di atas.</div>
+                                <div class="small">
+                                    Tambahkan akun baru menggunakan tombol Tambah Pengguna di atas.
+                                </div>
                             </td>
                         </tr>
                     @endforelse
@@ -137,7 +161,9 @@
                         <td colspan="6" class="ek-empty-state">
                             <i class="fa-solid fa-magnifying-glass"></i>
                             <div class="fw-semibold mb-1">Pengguna tidak ditemukan pada halaman ini</div>
-                            <div class="small">Ubah kata kunci pencarian atau reset filter untuk melihat seluruh daftar pengguna.</div>
+                            <div class="small">
+                                Ubah kata kunci pencarian atau reset filter untuk melihat seluruh daftar pengguna.
+                            </div>
                         </td>
                     </tr>
                 </tbody>
@@ -177,15 +203,22 @@
                 var visible = matchKeyword && matchRole;
 
                 row.style.display = visible ? '' : 'none';
-                if (visible) visibleCount++;
+
+                if (visible) {
+                    visibleCount++;
+                }
             });
 
             if (noResultRow) {
-                noResultRow.style.display = (visibleCount === 0 && rows.length > 0) ? '' : 'none';
+                noResultRow.style.display =
+                    (visibleCount === 0 && rows.length > 0) ? '' : 'none';
             }
 
             if (resetBtn) {
-                resetBtn.classList.toggle('d-none', keyword === '' && role === '');
+                resetBtn.classList.toggle(
+                    'd-none',
+                    keyword === '' && role === ''
+                );
             }
         }
 
@@ -199,8 +232,18 @@
 
         if (resetBtn) {
             resetBtn.addEventListener('click', function () {
-                if (searchInput) searchInput.value = '';
-                if (roleSelect) roleSelect.value = '';
+                if (searchInput) {
+                    searchInput.value = '';
+                }
+
+                if (roleSelect) {
+                    roleSelect.value = '';
+
+                    roleSelect.dispatchEvent(
+                        new Event('change', { bubbles: true })
+                    );
+                }
+
                 filterUserRows();
             });
         }

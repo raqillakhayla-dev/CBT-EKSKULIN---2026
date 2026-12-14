@@ -40,10 +40,6 @@
             <p class="ek-page-subtitle">Ringkasan siswa dan rekap kehadiran ekstrakurikuler anak wali Anda.</p>
         </div>
 
-        <a href="{{ route('wali-kelas.validations.index') }}" class="ek-btn ek-btn-teal">
-            <i class="fa-solid fa-clipboard-check"></i>
-            <span>Buka Antrean Validasi</span>
-        </a>
     </div>
 
     @include('layouts.partials.alerts')

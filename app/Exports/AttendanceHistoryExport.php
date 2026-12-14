@@ -187,7 +187,6 @@ class AttendanceHistoryExport implements
                 $sheet->getRowDimension(2)->setRowHeight(19);
                 $sheet->getRowDimension(3)->setRowHeight(8);
 
-                // Styling Header Tabel (Baris 4)
                 $sheet->getStyle("A{$headerRow}:J{$headerRow}")->applyFromArray([
                     'font' => [
                         'bold' => true,
@@ -205,7 +204,6 @@ class AttendanceHistoryExport implements
                 ]);
                 $sheet->getRowDimension($headerRow)->setRowHeight(25);
 
-                // Border & Alignment untuk seluruh tabel
                 $sheet->getStyle("A{$headerRow}:J{$lastRow}")->applyFromArray([
                     'borders' => [
                         'allBorders' => [
@@ -218,7 +216,6 @@ class AttendanceHistoryExport implements
                 if ($rowCount > 0) {
                     $dataStart = $headerRow + 1;
 
-                    // Alignment default per kolom
                     $sheet->getStyle("A{$dataStart}:J{$lastRow}")->applyFromArray([
                         'font' => [
                             'size' => 10.5,

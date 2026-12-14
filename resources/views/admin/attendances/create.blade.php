@@ -26,7 +26,7 @@
             <div class="row g-3 mb-3">
                 <div class="col-md-6">
                     <label for="student_id" class="form-label">Nama Siswa <span class="text-danger">*</span></label>
-                    <select id="student_id" name="student_id" class="form-select @error('student_id') is-invalid @enderror" required>
+                    <select id="student_id"name="student_id"class="form-select searchable-select @error('student_id') is-invalid @enderror"data-search-placeholder="Cari siswa..."required>
                         <option value="">-- Pilih Siswa --</option>
                         @foreach ($students as $student)
                             <option value="{{ $student->id }}"
@@ -46,8 +46,8 @@
 
                 <div class="col-md-6">
                     <label for="extracurricular_id" class="form-label">Ekstrakurikuler <span class="text-danger">*</span></label>
-                    <select id="extracurricular_id" name="extracurricular_id" class="form-select @error('extracurricular_id') is-invalid @enderror" required>
-                        <option value="">-- Pilih Ekstrakurikuler --</option>
+                    <select id="extracurricular_id"name="extracurricular_id"class="form-select searchable-select @error('extracurricular_id') is-invalid @enderror"data-search-placeholder="Cari ekstrakurikuler..."required>
+                        <option value="">-- Pilih Ekstrakurikuler</option>
                         @foreach ($extracurriculars as $extracurricular)
                             <option value="{{ $extracurricular->id }}"
                                 {{ old('extracurricular_id') == $extracurricular->id ? 'selected' : '' }}>
@@ -85,7 +85,7 @@
 
                 <div class="col-md-6">
                     <label for="status" class="form-label">Status Kehadiran <span class="text-danger">*</span></label>
-                    <select id="status" name="status" class="form-select @error('status') is-invalid @enderror" required>
+                    <select id="status" name="status" class="form-select searchable-select @error('status') is-invalid @enderror" data-search-placeholder="Cari status..."required>
                         <option value="">-- Pilih Status --</option>
                         <option value="hadir" {{ old('status') == 'hadir' ? 'selected' : '' }}>Hadir</option>
                         <option value="izin" {{ old('status') == 'izin' ? 'selected' : '' }}>Izin</option>

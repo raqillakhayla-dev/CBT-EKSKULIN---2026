@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('page-title', 'Tambah Data Siswa')
@@ -63,8 +64,15 @@
 
             <div class="mb-4">
                 <label for="id_kelas" class="form-label">Kelas <span class="text-danger">*</span></label>
-                <select id="id_kelas" name="id_kelas" class="form-select @error('id_kelas') is-invalid @enderror" required>
+
+                <select id="id_kelas"
+                        name="id_kelas"
+                        class="form-select searchable-select @error('id_kelas') is-invalid @enderror"
+                        data-search-placeholder="Cari kelas..."
+                        required>
+
                     <option value="">-- Pilih Kelas --</option>
+
                     @foreach ($classes as $class)
                         <option value="{{ $class->id }}"
                             {{ old('id_kelas') == $class->id ? 'selected' : '' }}>
@@ -95,6 +103,7 @@
                                        value="{{ $extracurricular->id }}"
                                        id="ekskul{{ $extracurricular->id }}"
                                        {{ in_array($extracurricular->id, old('extracurricular_ids', [])) ? 'checked' : '' }}>
+
                                 <span class="form-check-label">{{ $extracurricular->nama_ekskul }}</span>
                             </label>
                         </div>

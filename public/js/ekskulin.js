@@ -83,12 +83,12 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    document.querySelectorAll('form[data-confirm]').forEach(function (form) {
-        form.addEventListener('submit', function (event) {
-            if (form.dataset.confirmed === 'true') {
-                return;
-            }
+    // Event delegation agar form pada baris AJAX Yajra DataTables juga tertangani.
+    document.addEventListener('submit', function (event) {
+        var form = event.target;
+        if (!form || form.tagName !== 'FORM') return;
 
+        if (form.hasAttribute('data-confirm') && form.dataset.confirmed !== 'true') {
             var message = form.getAttribute('data-confirm') || 'Yakin ingin melanjutkan tindakan ini?';
 
             if (!bsConfirmModal) {
@@ -112,38 +112,34 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             bsConfirmModal.show();
-        });
-    });
+            return;
+        }
 
-    // 3. Safe Loading State on Standard Form Submissions
-    // Preserves submitter name/value as hidden input before disabling button.
-    document.querySelectorAll('form:not([data-no-loading])').forEach(function (form) {
-        form.addEventListener('submit', function (event) {
-            if (event.defaultPrevented) return;
-            if (form.hasAttribute('data-confirm') && form.dataset.confirmed !== 'true') return;
+        if (form.hasAttribute('data-no-loading') || event.defaultPrevented) {
+            return;
+        }
 
-            var submitter = event.submitter || form.querySelector('button[type="submit"]');
-            if (!submitter || submitter.disabled) return;
+        var submitter = event.submitter || form.querySelector('button[type="submit"]');
+        if (!submitter || submitter.disabled) return;
 
-            if (submitter.name && !form.querySelector('input[type="hidden"][name="' + submitter.name + '"]')) {
-                var hiddenInput = document.createElement('input');
-                hiddenInput.type = 'hidden';
-                hiddenInput.name = submitter.name;
-                hiddenInput.value = submitter.value;
-                form.appendChild(hiddenInput);
-            }
+        if (submitter.name && !form.querySelector('input[type="hidden"][name="' + submitter.name + '"]')) {
+            var hiddenInput = document.createElement('input');
+            hiddenInput.type = 'hidden';
+            hiddenInput.name = submitter.name;
+            hiddenInput.value = submitter.value;
+            form.appendChild(hiddenInput);
+        }
 
-            if (submitter.getAttribute('data-loading-text')) {
-                submitter.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> ' + submitter.getAttribute('data-loading-text');
-            } else {
-                var originalText = submitter.textContent.trim();
-                submitter.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> ' + (originalText || 'Memproses...');
-            }
+        if (submitter.getAttribute('data-loading-text')) {
+            submitter.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> ' + submitter.getAttribute('data-loading-text');
+        } else {
+            var originalText = submitter.textContent.trim();
+            submitter.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> ' + (originalText || 'Memproses...');
+        }
 
-            // Disable all submit buttons in this form to prevent double submission
-            form.querySelectorAll('button[type="submit"], input[type="submit"]').forEach(function (btn) {
-                btn.disabled = true;
-            });
+        // Disable all submit buttons in this form to prevent double submission
+        form.querySelectorAll('button[type="submit"], input[type="submit"]').forEach(function (btn) {
+            btn.disabled = true;
         });
     });
 
